@@ -1,0 +1,105 @@
+/* Global font + reset */
+* {
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 1vw;
+  text-decoration: none;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #f9fafb;
+}
+
+/* Wrapper */
+.wrap {
+  max-width: 70vw;
+  margin: 2vw auto;
+  padding: 0 1vw;
+}
+
+/* Table */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #0193F3;
+  border-radius: 0.8vw;
+  box-shadow: 0 0.5vw 1vw rgba(0,0,0,0.08);
+  overflow: hidden;
+}
+
+th, td {
+  padding: 0.7vw;
+  border-bottom: 0.1vw solid #e5e7eb;
+  text-align: left;
+}
+
+img {
+  width: 5vw;
+  height: 5vw;
+  object-fit: cover;
+  border-radius: 0.6vw;
+}
+
+/* Alignments */
+.right {
+  text-align: right;
+}
+
+/* Buttons */
+.btn {
+  background: #4d4640;
+  color: #fff;
+  border: 0;
+  padding: 0.7vw 1vw;
+  border-radius: 0.7vw;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s;
+}
+.btn:hover {
+  background: #FF6E00;
+}
+.btn.danger {
+  background: #ff0000;
+}
+.btn.danger:hover {
+  background: #bb0000;
+}
+
+/* Inputs */
+input[type="number"] {
+  width: 5vw;
+  padding: 0.6vw;
+  border: 0.1vw solid #ccd4df;
+  border-radius: 0.6vw;
+  font-size: 0.9vw;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1vw;
+}
+.topbar h2 {
+    color: #000000;
+  font-weight: 800;
+  font-size: 1.4vw;
+}
+
+/* Flex actions row */
+.actions-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1vw;
+  margin-top: 1vw;
+}
+
+.InputQuality {
+    color: #000000;
+}

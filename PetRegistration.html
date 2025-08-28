@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register Your Pet</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #ffffff;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .form-container {
+      background: #0193F3;
+      border: 2px solid #0193F3;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      padding: 20px;
+      max-width: 450px;
+      width: 100%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+
+    label {
+      font-weight: bold;
+      color: #ffffff;
+      font-size: 14px;
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      box-sizing: border-box;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    button {
+      width: 100%;
+      background-color: #ffffff;
+      color: #000000;
+      border: none;
+      padding: 10px;
+      font-size: 15px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, color 0.3s ease, transform 0.1s ease;
+    }
+
+    button:hover {
+      color: #ffffff;
+      background-color: #FF6E00;
+      transform: scale(1.02);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .highlight {
+      color: #ffffff;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2> Pet Registration Form</h2>
+    <form action="submit_pet.php" method="POST" enctype="multipart/form-data">
+
+      <label>Pet's Name:</label>
+      <input type="text" name="pet_name" required>
+
+      <div class="row">
+        <div>
+          <label>Category:</label>
+          <select name="pet_category" id="pet_category" required>
+            <option value="">--Select--</option>
+            <option value="Dog">Dog</option>
+            <option value="Cat">Cat</option>
+            <option value="Bird">Bird</option>
+            <option value="Fish">Fish</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div>
+          <label>Pet Age:</label>
+          <input type="number" name="pet_age" min="0" required>
+        </div>
+      </div>
+
+      <div id="otherDiv" style="display:none;">
+        <label>Specify Other:</label>
+        <input type="text" name="other_pet_category">
+      </div>
+
+      <label>Type <span class="highlight">(e.g. German Shepherd)</span>:</label>
+      <select id="pet_type" name="pet_type" required>
+        <option value="">--Select Type--</option>
+        <option value="German Shepherd">German Shepherd</option>
+        <option value="Labrador Retriever">Labrador Retriever</option>
+        <option value="Golden Retriever">Golden Retriever</option>
+        <option value="Bulldog">Bulldog</option>
+        <option value="Siamese Cat">Siamese Cat</option>
+        <option value="Persian Cat">Persian Cat</option>
+        <option value="Betta Fish">Betta Fish</option>
+        <option value="Goldfish">Goldfish</option>
+        <option value="Parrot">Parrot</option>
+        <option value="Canary">Canary</option>
+        <option value="Other">Other</option>
+      </select>
+
+      <label>Gender:</label>
+      <select name="pet_gender" required>
+        <option value="">--Select--</option>
+        <option value="Male">Male</option>
+        <option value="Female">Female</option>
+      </select>
+
+      <div class="row">
+        <div>
+          <label>Owner's Name:</label>
+          <input type="text" name="owner_name" required>
+        </div>
+        <div>
+          <label>Mobile No:</label>
+          <input type="tel" name="owner_mobile" pattern="[0-9]{10,15}" required>
+        </div>
+      </div>
+
+      <label>Owner's Address:</label>
+      <textarea name="owner_address" rows="2" required></textarea>
+
+      <label>Upload Pet Image:</label>
+      <input type="file" name="pet_image" accept="image/*" required>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script>
+    document.getElementById("pet_category").addEventListener("change", function() {
+      const otherDiv = document.getElementById("otherDiv");
+      if (this.value === "Other") {
+        otherDiv.style.display = "block";
+      } else {
+        otherDiv.style.display = "none";
+      }
+    });
+  </script>
+</body>
+</html>
